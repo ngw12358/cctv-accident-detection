@@ -1,0 +1,20 @@
+# v2: 데이터셋 2개 통합, 640 → 1280 2단계 학습
+# 1단계에서 작은 해상도로 빠르게 익힌 뒤, 2단계에서 1단계 최고 가중치를 이어받아 1280으로 학습
+model: yolo26m.pt            # COCO 사전학습 가중치에서 시작
+stages:
+  - name: v2_stage1_640
+    imgsz: 640
+    epochs: 100
+    patience: 20
+    batch: -1                # GPU 메모리에 맞춰 자동(약 60% 기준)
+  - name: v2_stage2_1280
+    imgsz: 1280
+    epochs: 100
+    patience: 20
+    batch: -1
+common:
+  optimizer: auto
+  cos_lr: true
+  mosaic: 1.0
+  mixup: 0.1
+  amp: true                  # 혼합 정밀도로 메모리 절약

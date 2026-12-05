@@ -1,0 +1,19 @@
+# 비밀값
+.env
+*.env
+
+# 데이터 · 학습 결과 · 가중치 (가중치는 GitHub Release로 배포)
+datasets/
+runs/
+weights/
+outputs/
+*.pt
+
+# 영상
+*.mp4
+*.avi
+
+# 파이썬 · 노트북
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

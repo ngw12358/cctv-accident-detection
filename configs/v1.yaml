@@ -1,0 +1,14 @@
+# v1: 데이터셋 1개, 1280 해상도로 한 번에 학습
+# 학습 기록 기준: 266에포크에서 조기 종료(최고 236에포크)
+model: yolo26m.pt            # COCO 사전학습 가중치에서 시작
+stages:
+  - name: v1_1280
+    imgsz: 1280              # 멀리 있는 작은 객체를 보기 위해 해상도 상향
+    epochs: 300
+    patience: 30             # 30에포크 연속 개선이 없으면 조기 종료
+    batch: 16                # 32는 GPU 메모리 부족으로 16으로 학습됨
+common:
+  optimizer: auto            # 데이터에 맞춰 자동 선택(AdamW)
+  cos_lr: true               # 코사인 학습률
+  mosaic: 1.0                # 모자이크 증강
+  mixup: 0.1                 # MixUp 증강
